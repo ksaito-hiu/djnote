@@ -1,0 +1,47 @@
+Title: 記号処理とオントロジー
+Author: 健司
+Date: 2026-08-11
+Keywords: djot, 知識表現,
+  トリプル記法
+Css: style.css
+Javascript: highlight.js
+Turtle: @prefix ed: <http://example.org/ed#> .
+  @prefix dcterms: <http://purl.org/dc/terms/> .
+  <> a ed:LectureNote ;
+     dcterms:title "記号処理とオントロジー" ;
+     dcterms:isPartOf <sample.ttl> ;
+     ed:sessionNumber 3 .
+
+第3回 知識表現の基礎
+====================
+
+三つ組（トリプル）による表現を扱う。[]{up=1 class=lead}
+
+用語の整理
+----------
+
+* 主語 (subject)
+  + URI で識別される
+  + 空ノードも許される
+    - ただし外部から参照できない
+* 述語 (predicate)
+* 目的語 (object)
+
+| 記法 | 例 |
+|------|-----|
+| Turtle []{up=3 class=striped} | `:a :b :c .` |
+| N-Triples | 完全展開 |
+
+セル → 行 → 表 と 3 段さかのぼって <table> に class を付けている。
+
+数式も書ける。$`E = mc^2`
+
+```
+コードの中の ==== は変換されない
+* a
+  + b
+```
+
+::: note
+明示的な div は djot 標準の記法で書ける。
+:::

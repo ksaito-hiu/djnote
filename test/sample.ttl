@@ -1,0 +1,57 @@
+# test/sample.ttl
+#
+# sample.dj と対になる Turtle 表現のサンプル。
+# djnote --server を起動した状態で拡張子なしの URL を要求すると、
+# Accept ヘッダに応じてこのファイルか sample.dj から生成した HTML かが返る。
+#
+#   curl -H 'Accept: text/turtle' http://127.0.0.1:4000/test/sample
+#   curl -H 'Accept: text/html'   http://127.0.0.1:4000/test/sample
+
+@prefix ed:      <http://example.org/ed#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<>
+    a                  ed:LectureNote ;
+    dcterms:title      "記号処理とオントロジー"@ja ;
+    dcterms:creator    <#kenji> ;
+    dcterms:date       "2026-08-11"^^xsd:date ;
+    dcterms:language   "ja" ;
+    dcterms:subject    "知識表現"@ja , "RDF"@ja ;
+    ed:course          <#it101> ;
+    ed:sessionNumber   3 ;
+    ed:hasSection      <#intro> , <#terms> .
+
+<#kenji>
+    a            foaf:Person ;
+    foaf:name    "健司"@ja .
+
+<#it101>
+    a            ed:Course ;
+    ed:code      "IT101" ;
+    dcterms:title "記号処理とオントロジー"@ja ;
+    ed:credits   2 .
+
+<#intro>
+    a               ed:Section ;
+    dcterms:title   "第3回 知識表現の基礎"@ja ;
+    ed:headingLevel 1 .
+
+<#terms>
+    a               ed:Section ;
+    dcterms:title   "用語の整理"@ja ;
+    ed:headingLevel 2 ;
+    ed:defines      <#subject> , <#predicate> , <#object> .
+
+<#subject>
+    a             ed:Term ;
+    dcterms:title "主語"@ja , "subject"@en .
+
+<#predicate>
+    a             ed:Term ;
+    dcterms:title "述語"@ja , "predicate"@en .
+
+<#object>
+    a             ed:Term ;
+    dcterms:title "目的語"@ja , "object"@en .
